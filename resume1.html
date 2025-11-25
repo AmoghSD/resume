@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f2f2f2;
+        }
+
+        .resume {
+            width: 75%;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border: 1px solid #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .contact {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            background: #f0f0f0;
+            padding: 8px;
+            border-left: 4px solid black;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .edu-table, .cert-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .edu-table td, .cert-table td {
+            padding: 4px 0;
+        }
+
+        ul {
+            margin-top: 5px;
+        }
+
+        .project-title {
+            font-weight: bold;
+        }
+
+        .download-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 18px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="resume" id="resumeContent">
+
+        <h1>Amogh S Devasur</h1>
+
+        <div class="contact">
+            Email: amoghdevasur7@gmail.com | Mobile: 9481704180 |
+            LINKEDIN.COM/IN/Amogh-S-Devasur
+            | Address: Shimogga
+        </div>
+
+        <button class="download-btn" onclick="downloadResume()">Download Resume</button>
+
+        <!-- SUMMARY -->
+        <div class="section-title" onclick="toggleSection('summary')">SUMMARY ⬇</div>
+        <div id="summary">
+            <p>
+                Motivated and ambitious CSE student. Strong time management and communication skills,
+                coupled with a strong work ethic. Seeking opportunities to showcase technical and interpersonal
+                skills, gain experience and contribute to an organization's growth.
+            </p>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section-title" onclick="toggleSection('education')">EDUCATION ⬇</div>
+        <div id="education">
+            <table class="edu-table">
+                <tr>
+                    <td><b>Bachelor of Engineering – CSE</b> | JNN College Engineering </td>
+                    <td align="right">CGPA-8.1 | 2023–2027</td>
+                </tr>
+                <tr>
+                    <td><b>Pre – University Course – Science</b> | SRI ADHICHUNCHANAGIRI INSTITUTE OF PU COLLEGE</td>
+                    <td align="right">Percentage-81.08% | 2020–2022</td>
+
+                </tr>
+                <tr>
+                    <td><b>SSLC</b> | SRI ADHICHUNCHANAGIRI High School sHIMOGA</td>
+                    <td align="right">Percentage-80.08% | 2018–2019</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- CORE COMPETENCIES -->
+        <div class="section-title" onclick="toggleSection('skills')">CORE COMPETENCIES ⬇</div>
+        <div id="skills">
+            <ul>
+                <li><b>Programming Language:</b> Java, HTML, CSS, C, Python</li>
+                <li><b>Computer Fundamentals:</b> DBMS, Operating System (Basic)</li>
+                <li><b>Database:</b> MySQL</li>
+                <li><b>Frameworks & Tools:</b> Git, Github</li>
+            </ul>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section-title" onclick="toggleSection('projects')">PROJECTS ⬇</div>
+        <div id="projects">
+            <p class="project-title">Mini coding Project - Car Service Online Booking | Web Development</p>
+            <ul>
+                <li>Developed a Car Service Online Booking System enabling users to schedule service appointments, choose
+                    service types, and receive confirmation notifications.</li>
+                <li>Implemented user-friendly interfaces using HTML, CSS, and JavaScript with backend logic for storing
+                    booking details and managing customer requests.</li>
+                <li>Integrated validation and data management to ensure accurate booking information and enhance user experience.</li>
+            </ul>
+
+            <p class="project-title">Web Design Project - Community Help | HTML, CSS, JS</p>
+            <ul>
+                <li>Designed and developed a responsive Community Help website to connect volunteers with users needing assistance.</li>
+                <li>Implemented interactive features such as dynamic forms, validation, and user-friendly layout.</li>
+            </ul>
+
+            <p class="project-title">AI Tools Exploration – Presenti.ai</p>
+            <ul>
+                <li>Explored Presenti.ai to generate AI-based presentations from text input.</li>
+                <li>Used automated design features to improve content quality and reduce creation time.</li>
+            </ul>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="section-title" onclick="toggleSection('certifications')">CERTIFICATIONS ⬇</div>
+        <div id="certifications">
+            <table class="cert-table">
+                <tr>
+                    <td>Math Olympiad</td>
+                    <td align="right">22nd April 2023</td>
+                </tr>
+                <tr>
+                    <td>NLP Tools</td>
+                    <td align="right">24th May 2024</td>
+                </tr>
+                <tr>
+                    <td>Introduction to Cloud Computing</td>
+                    <td align="right">23rd April 2025</td>
+                </tr>
+                <tr>
+                    <td>Internet Of Things</td>
+                    <td align="right">1st November 2025</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- STRENGTHS -->
+        <div class="section-title" onclick="toggleSection('strengths')">STRENGTHS ⬇</div>
+        <div id="strengths">
+            <ul>
+                <li>Problem Solving</li>
+                <li>Web Development</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ========= JAVASCRIPT ========= -->
+
+    <script>
+        // Show/Hide sections
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            section.classList.toggle("hide");
+        }
+
+        // Download resume as PDF (browser print)
+        function downloadResume() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>
